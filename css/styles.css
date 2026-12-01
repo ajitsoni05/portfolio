@@ -298,6 +298,21 @@ kbd {
   padding: 3px 6px; border: 1px solid var(--line-strong); border-bottom-width: 2px; border-radius: 5px; background: var(--surface);
 }
 
+/* Spotter: the feature card mirrored, with two App Store screenshots on a dark stage like the app's. */
+.feature + .feature { margin-top: 20px; }
+.feature.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.feature.flip > figure { order: -1; }
+.phones {
+  margin: 0; display: flex; justify-content: center; align-items: flex-start; gap: 18px;
+  padding: 32px 24px; border-radius: 12px; border: 1px solid var(--line);
+  background: radial-gradient(420px 260px at 50% 0%, rgba(245, 196, 0, 0.14), transparent 70%), #121212;
+}
+.phones img {
+  width: min(44%, 220px); border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+.phones img + img { margin-top: 36px; }
+
 .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
 .product { display: flex; flex-direction: column; }
 .product > p:not(.kind):not(.links) { font-size: 16px; }
@@ -419,6 +434,8 @@ kbd {
   .hero { padding: 72px 0 72px; }
   .hero-grid, .feature, .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .feature { padding: 30px; }
+  .feature.flip { grid-template-columns: 1fr; }
+  .feature.flip > figure { order: 0; }
   .nav-links { display: none; }
   .nav nav { margin-left: auto; }
   /* Posts go one per row, picture beside the words. */
@@ -450,6 +467,9 @@ kbd {
   .contact { padding: 80px 0 88px; }
   .now dl > div { grid-template-columns: 1fr; gap: 2px; }
   .reader-page { padding: 22px 20px; }
+  .phones { padding: 24px 14px; gap: 12px; }
+  .phones img { border-radius: 18px; }
+  .phones img + img { margin-top: 24px; }
 }
 @media (max-width: 560px) {
   .post { display: flex; }
